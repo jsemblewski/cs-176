@@ -102,5 +102,14 @@ public class CampusVehicle {
     public void returnVehicle() {
         available = true;
     }
+    
+    @Override
+    public String toString()
+    {
+        return "ID: " + id
+                + "\nLocation: " + location
+                + "\nColor: " + color
+                + "\nAvailable: " + available;
+    }
 }
 
