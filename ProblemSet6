@@ -1,0 +1,214 @@
+package edu.monmouth.problemset6;
+
+import java.time.LocalDate;
+import edu.monmouth.campusvehicle.*;
+
+public class ProblemSet {
+
+    public static void main(String[] args) {
+
+       
+        CampusVehicle golfCart1 = null, golfCart2 = null, golfCart3 = null,
+                maintenanceTruck1 = null, maintenanceTruck2 = null,
+                maintenanceTruck3 = null, bicycle = null;
+
+        
+        try {
+            golfCart1 = new ElectricGolfCart(90, "muGolf Cart 1",
+                    "University Bluffs", true, Color.black);
+
+            golfCart2 = new ElectricGolfCart(80, "muGolf Cart 2",
+                    "Library", true, Color.green);
+
+            golfCart3 = new ElectricGolfCart(85, "muGolf Cart 3",
+                    "Library", true, Color.green);
+
+            maintenanceTruck1 = new MaintenanceTruck(LocalDate.now(),
+                    "muTruck 1", "Laurel Hall", true, Color.white);
+
+            maintenanceTruck2 = new MaintenanceTruck(LocalDate.of(2026, 12, 7),
+                    "muTruck 2", "Laurel Hall", true, Color.white);
+
+            maintenanceTruck3 = new MaintenanceTruck(LocalDate.of(2026, 12, 7),
+                    "muTruck 3", "Laurel Hall", true, Color.white);
+
+            bicycle = new CampusVehicle("muVehicle 1",
+                    "University Bluffs", true, Color.green);
+
+           
+            System.out.println(golfCart1);
+            System.out.println(golfCart2);
+            System.out.println(golfCart3);
+            System.out.println(maintenanceTruck1);
+            System.out.println(maintenanceTruck2);
+            System.out.println(maintenanceTruck3);
+            System.out.println(bicycle);
+
+            
+            golfCart1.checkOut();
+            golfCart2.checkOut();
+            golfCart3.checkOut();
+            maintenanceTruck1.checkOut();
+            maintenanceTruck2.checkOut();
+            maintenanceTruck3.checkOut();
+            bicycle.checkOut();
+
+            
+            System.out.println("\nAvailability after checkout:");
+
+            System.out.println("Golf Cart 1: " + golfCart1.isAvailable());
+            System.out.println("Golf Cart 2: " + golfCart2.isAvailable());
+            System.out.println("Golf Cart 3: " + golfCart3.isAvailable());
+            System.out.println("Maintenance Truck 1: " + maintenanceTruck1.isAvailable());
+            System.out.println("Maintenance Truck 2: " + maintenanceTruck2.isAvailable());
+            System.out.println("Maintenance Truck 3: " + maintenanceTruck3.isAvailable());
+            System.out.println("Bicycle: " + bicycle.isAvailable());
+
+        } catch (CampusVehicleException e) {
+            System.err.println("Cannot create or check out a Campus Vehicle: "
+                    + e.getMessage());
+        }
+
+        
+
+        try {
+            golfCart1.checkOut();
+        } catch (CampusVehicleException e) {
+            System.err.println(e.getMessage());
+        }
+
+        try {
+            golfCart2.checkOut();
+        } catch (CampusVehicleException e) {
+            System.err.println(e.getMessage());
+        }
+
+        try {
+            golfCart3.checkOut();
+        } catch (CampusVehicleException e) {
+            System.err.println(e.getMessage());
+        }
+
+        try {
+            maintenanceTruck1.checkOut();
+        } catch (CampusVehicleException e) {
+            System.err.println(e.getMessage());
+        }
+
+        try {
+            maintenanceTruck2.checkOut();
+        } catch (CampusVehicleException e) {
+            System.err.println(e.getMessage());
+        }
+
+        try {
+            maintenanceTruck3.checkOut();
+        } catch (CampusVehicleException e) {
+            System.err.println(e.getMessage());
+        }
+
+        try {
+            bicycle.checkOut();
+        } catch (CampusVehicleException e) {
+            System.err.println(e.getMessage());
+        }
+
+        CampusVehicle failureUseCase = null;
+
+        
+        try {
+            failureUseCase = new CampusVehicle(null, "Campus Police",
+                    true, Color.green);
+        } catch (CampusVehicleException e) {
+            System.err.println("Cannot create " + e.getMessage());
+        }
+
+        try {
+            failureUseCase = new CampusVehicle("", "Campus Police",
+                    true, Color.green);
+        } catch (CampusVehicleException e) {
+            System.err.println("Cannot create " + e.getMessage());
+        }
+
+        try {
+            failureUseCase = new CampusVehicle("vehicle", null,
+                    true, Color.white);
+        } catch (CampusVehicleException e) {
+            System.err.println("Cannot create " + e.getMessage());
+        }
+
+        try {
+            failureUseCase = new CampusVehicle("muVehicle", "",
+                    true, Color.white);
+        } catch (CampusVehicleException e) {
+            System.err.println("Cannot create " + e.getMessage());
+        }
+
+        try {
+            failureUseCase = new ElectricGolfCart(101, "muGolf Cart 1",
+                    "University Bluffs", true, Color.black);
+        } catch (CampusVehicleException e) {
+            System.err.println("Cannot create " + e.getMessage());
+        }
+
+        try {
+            failureUseCase = new ElectricGolfCart(-9, "muGolf Cart 1",
+                    "University Bluffs", true, Color.black);
+        } catch (CampusVehicleException e) {
+            System.err.println("Cannot create " + e.getMessage());
+        }
+
+        try {
+            failureUseCase = new ElectricGolfCart(90, "Golf Cart 1",
+                    "University Bluffs", true, Color.black);
+        } catch (CampusVehicleException e) {
+            System.err.println("Cannot create " + e.getMessage());
+        }
+
+        try {
+            failureUseCase = new ElectricGolfCart(90, "",
+                    "University Bluffs", true, Color.white);
+        } catch (CampusVehicleException e) {
+            System.err.println("Cannot create " + e.getMessage());
+        }
+
+        try {
+            failureUseCase = new MaintenanceTruck(null, "muTruck",
+                    "Laurel Hall", true, Color.white);
+        } catch (CampusVehicleException e) {
+            System.err.println("Cannot create " + e.getMessage());
+        }
+
+        try {
+            failureUseCase = new MaintenanceTruck(LocalDate.of(2027, 1, 1),
+                    "muTruck", "Laurel Hall", true, Color.white);
+        } catch (CampusVehicleException e) {
+            System.err.println("Cannot create " + e.getMessage());
+        }
+
+
+        try {
+            golfCart1.setId(null);
+        } catch (CampusVehicleException e) {
+            System.err.println("Invalid ID: " + e.getMessage());
+        }
+
+        try {
+            golfCart1.setLocation("Campus Police");
+        } catch (CampusVehicleException e) {
+            System.err.println("Invalid location: " + e.getMessage());
+        }
+
+        try {
+            ((ElectricGolfCart) golfCart1).setBatteryLevel(101);
+        } catch (CampusVehicleException e) {
+            System.err.println("Invalid battery level: " + e.getMessage());
+        }
+
+        try {
+            ((MaintenanceTruck) maintenanceTruck1).setLastCheckUp(null);
+        } catch (CampusVehicleException e) {
+            System.err.println("Invalid maintenance date: " + e.getMessage());
+        }
+    }
+}
